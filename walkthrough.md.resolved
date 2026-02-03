@@ -1,0 +1,71 @@
+# Walkthrough - Lekcja 4: Frontend w React (Minimalizm)
+
+Przenieśliśmy naszą aplikację z terminala do przeglądarki! To, co do tej pory było "abstrakcyjnym kodem", stało się pięknym interfejsem.
+
+## Co udało się zbudować?
+1. **Technologia:** Użyliśmy **React + Vite**, co daje błyskawiczne ładowanie strony.
+2. **Design:** Stworzyłem dla Ciebie **Dark Mode** inspirowany profesjonalnymi ID-ami (jak VS Code czy GitHub) z żywymi, zielonymi akcentami (#10b981).
+3. **Kafelki:** Zadania wyświetlają się jako minimalistyczne karty, które reagują (unoszą się i podświetlają) po najechaniu myszką.
+4. **Integracja:** Frontend rozmawia z Twoim serwerem Express i pobiera dane prosto z MongoDB Atlas.
+
+## Jak to wygląda?
+- **Tło:** Głęboka czerń/szarość (`#0d1117`).
+- **Akcenty:** Żywa zieleń w tytule i przy statusach.
+- **Interakcja:** Płynne animacje kafelek przy najechaniu.
+
+## Jak uruchomić całość?
+Aby wszystko działało, muszą być włączone **dwa terminale**:
+1. W folderze `backend`: `npm start`
+2. W folderze `frontend`: `npm run dev`
+
+## Kroki zrealizowane w Lekcji 5 (Pełna Integracja)
+1. **Formularz:** Dodaliśmy interaktywny formularz, który pozwala dodawać zadania do bazy bez odświeżania strony.
+2. **Blokada zaznaczania:** Strona nie pozwala już na zaznaczanie tekstu myszką, co nadaje jej charakter profesjonalnej aplikacji.
+3. **Polskie znaki:** Skonfigurowaliśmy kodowanie UTF-8 i język polski, więc wszystkie znaki diakrytyczne wyświetlają się poprawnie.
+
+## Dowód działania (Lekcja 5)
+Aplikacja jest teraz w pełni funkcjonalna. Możesz dodać zadanie "Kupić świeże bułeczki" i natychmiast zobaczyć nowy kafelek na ekranie.
+
+## Kroki zrealizowane w Lekcji 5.5 (Architektura React)
+1. **Separacja odpowiedzialności:** Wydzieliliśmy całą komunikację z serwerem do [services/todoService.js](file:///c:/Users/Wuemik/Desktop/Projekt%20ToDo/services/todoService.js). Komponenty teraz nie wiedzą nic o `axios`, tylko proszą serwis o dane.
+2. **Komponenty funkcyjne:** Rozbiliśmy jeden duży plik [App.jsx](file:///c:/Users/Wuemik/Desktop/Projekt%20ToDo/frontend/src/App.jsx) na trzy mniejsze, dedykowane komponenty:
+    - [TodoForm](file:///c:/Users/Wuemik/Desktop/Projekt%20ToDo/frontend/src/components/TodoForm/TodoForm.jsx#3-36): Zarządza wpisywaniem danych.
+    - [TodoList](file:///c:/Users/Wuemik/Desktop/Projekt%20ToDo/frontend/src/components/TodoList/TodoList.jsx#4-26): Odpowiada za wyświetlanie zbioru zadań.
+    - [TodoItem](file:///c:/Users/Wuemik/Desktop/Projekt%20ToDo/frontend/src/components/TodoItem/TodoItem.jsx#4-50): Reprezentuje pojedynczy kafelek zadania.
+3. **Czysty kod:** Dzięki temu architektura frontendu jest tak samo profesjonalna jak backendu.
+
+## Kroki zrealizowane w Lekcji 6 (Modern UI & FAB)
+1. **Nagłówek (Header):** Tytuł "Projekt ToDo" trafił na samą górę do estetycznego paska z efektem *glassmorphism* (rozmyte tło).
+2. **FAB (Floating Action Button):** W prawym dolnym rogu dodałem zielone kółko z plusem. To nowoczesny wzorzec projektowy znany z aplikacji mobilnych.
+3. **Pływający Formularz:** Kliknięcie w "+" wysuwa węższy, elegancki formularz. Przycisk zmienia się wtedy w czerwony "X", a całość płynnie animuje się przy otwieraniu.
+
+## Kroki zrealizowane w Lekcji 7 (Akcje i Powiadomienia)
+1. **Toast Notifications:** Stworzyłem własny system powiadomień, który zastąpił standardowe alerty. Teraz po dodaniu, usunięciu czy ukończeniu zadania, w prawym górnym rogu pojawia się dyskretna informacja.
+2. **Interaktywne Kafelki:** Kliknięcie na zadanie otwiera teraz panel akcji. Możesz:
+    - Oznaczyć zadanie jako ukończone (pojawi się animowany ptaszek, a tekst zostanie przekreślony).
+    - Usunąć zadanie na zawsze.
+3. **Backend PATCH:** Dodałem obsługę zmiany statusu zadania w bazie danych, dzięki czemu Twoje postępy są zapisywane na stałe.
+
+## Dowód działania (Lekcja 7)
+Cały proces UX jest spójny – dodajesz zadanie przez FAB, widzisz powiadomienie, klikasz w kafelkę, kończysz zadanie i dostajesz gratulacje "Zadanie ukończone! 🎉". Wszystko bez odświeżania strony.
+
+## Kroki zrealizowane w Lekcji 7.5 (Szlifowanie UX)
+1. **Efekt WOW (Konfetti):** Zainstalowałem bibliotekę `canvas-confetti`. Teraz każde ukończone zadanie jest celebrowane wybuchem kolorów! 🎊
+2. **Porządek w zadaniach:** Rozdzieliłem listę na dwie sekcje – "Do zrobienia" i "Ukończone". Dzięki temu zawsze wiesz, co jest priorytetem.
+3. **Inteligentne interakcje:** Dodałem hook [useClickOutside](file:///c:/Users/Wuemik/Desktop/Projekt%20ToDo/frontend/src/hooks/useClickOutside.js#3-21). Formularz i menu akcji zamykają się same, gdy klikniesz gdziekolwiek indziej.
+4. **Błędy jako Toasty:** Nawet błędy (np. pusty tytuł) wyświetlają się teraz jako profesjonalne, czerwone powiadomienia "Toast", a nie systemowe alerty.
+
+## Następny krok (Lekcja 8)
+Nasz projekt jest już kompletny! W ostatniej lekcji zrobimy podsumowanie zdobytej wiedzy i przygotujemy aplikację do pokazania światu! 🌍✨
+
+## Naprawione błędy (Lekcja 7.5+)
+- **Niedziałający przycisk "Zakończ":** Przyczyną był brak restartu serwera po dodaniu nowej trasy (endpointu) PATCH. Serwer wciąż działał na "starym kodzie" i nie wiedział, jak obsłużyć zmianę statusu. Po restarcie wszystko działa poprawnie.
+- **Powiadomienia (Toasty):** Przywróciłem bazowe style powiadomień, które omyłkowo zostały usunięte. Teraz znów pojawiają się w prawym górnym rogu.
+
+## Podsumowanie Kursu MERN
+Udało nam się przejść od pustego folderu do profesjonalnej aplikacji Fullstack:
+- **MongoDB:** Baza w chmurze (Atlas).
+- **Express & Node.js:** Profesjonalny backend z warstwami (Router/Controller/Service).
+- **React:** Nowoczesny, minimalistyczny frontend w Dark Mode.
+
+Gratulacje! Od czego chcesz zacząć kolejny projekt? 🚀✨

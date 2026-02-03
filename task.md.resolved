@@ -1,0 +1,37 @@
+# Plan nauki MERN (Projekt ToDo)
+
+- [x] Lekcja 1: Serwer w Node.js & Express
+    - [x] Inicjalizacja projektu (`npm init`)
+    - [x] Pierwszy serwer (Hello World)
+- [x] Lekcja 2: Baza danych MongoDB
+    - [x] Połączenie z MongoDB Atlas
+    - [x] Tworzenie schematu zadania (Mongoose)
+- [x] Lekcja 3: API (Backend)
+    - [x] CRUD: Pobieranie i dodawanie zadań
+- [x] Lekcja 3.5: Refaktoryzacja (Clean Architecture)
+    - [x] Podział na Router, Controller i Service
+- [x] Lekcja 3.6: Profesjonalna Struktura i Usunięcie (DELETE)
+    - [x] Przeniesienie plików do `backend/src`
+    - [x] Implementacja API do usuwania zadań
+- [x] Lekcja 4: Frontend w React
+    - [x] Inicjalizacja aplikacji React (Vite)
+    - [x] Wyświetlanie listy z serwera
+- [x] Lekcja 5: Pełna integracja
+    - [x] Dodawanie, usuwanie i edycja zadań przez UI
+    - [x] Blokada zaznaczania tekstu i optymalizacja polskich znaków
+- [x] Lekcja 5.5: Refaktoryzacja Frontendu
+    - [x] Podział na komponenty (Form, List, Item)
+    - [x] Wydzielenie logiki API (Services)
+- [x] Lekcja 6: Nowoczesny Layout i Interakcje
+    - [x] Przeniesienie tytułu do Header'a
+    - [x] Implementacja pływającego przycisku (FAB)
+    - [x] Warunkowe wyświetlanie węższego formularza
+- [x] Lekcja 7: Akcje i Powiadomienia (UI/UX)
+    - [x] Backend: Endpoint do aktualizacji statusu (PATCH)
+    - [x] Frontend: Custom Notification System
+    - [x] Frontend: Menu akcji na kafelku (Usuń/Zakończ)
+- [x] Lekcja 7.5: Szlifowanie UX
+    - [x] Instalacja `canvas-confetti` i podział list
+    - [x] Toast dla błędów walidacji
+    - [x] Interakcja "Click Outside" dla UI
+- [ ] Lekcja 8: Deployment i podsumowanie

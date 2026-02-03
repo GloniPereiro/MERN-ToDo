@@ -1,0 +1,344 @@
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #0d1117;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Kolory - Green Accent */
+  --primary-green: #10b981;
+  --secondary-green: #059669;
+  --bg-dark: #0d1117;
+  --card-bg: #161b22;
+  --border-color: #30363d;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  justify-content: center;
+  user-select: none;
+  /* Blokada zaznaczania tekstu */
+}
+
+/* Header */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(13, 17, 23, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 2rem;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+  color: var(--primary-green);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* Floating Action Button (FAB) */
+.fab {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  background: var(--primary-green);
+  color: #0d1117;
+  border-radius: 50%;
+  border: none;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 1001;
+}
+
+.fab:hover {
+  transform: scale(1.1) rotate(90deg);
+  background: var(--secondary-green);
+}
+
+.fab.open {
+  transform: scale(1.1) rotate(45deg);
+  background: #ef4444;
+  /* Czerwony przy zamknięciu */
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+/* Form Container dla animacji */
+.form-overlay {
+  position: fixed;
+  bottom: 6rem;
+  right: 2rem;
+  width: 100%;
+  max-width: 350px;
+  z-index: 1000;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Formularz dodawania - węższy */
+.todo-form {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.todo-form input,
+.todo-form textarea {
+  background: #0d1117;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.8rem;
+  color: white;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.todo-form input:focus,
+.todo-form textarea:focus {
+  border-color: var(--primary-green);
+}
+
+.todo-form button {
+  background: var(--primary-green);
+  color: #0d1117;
+  border: none;
+  border-radius: 6px;
+  padding: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.todo-form button:hover {
+  background: var(--secondary-green);
+}
+
+#root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem 2rem 2rem;
+  /* Margines góry dla headera */
+  width: 100%;
+}
+
+/* Kontener na kafelki */
+.todo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Kafelek (Card) */
+.todo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 120px;
+}
+
+.todo-card.completed {
+  border-color: #30363d;
+  opacity: 0.7;
+}
+
+.todo-card.completed h3 {
+  text-decoration: line-through;
+  color: #8b949e;
+}
+
+.todo-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-green);
+  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.2);
+}
+
+.todo-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+  color: #f0f6fc;
+}
+
+.todo-card p {
+  margin: 0;
+  color: #8b949e;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.todo-status {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--primary-green);
+}
+
+/* Akcje na kafelku */
+.todo-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.action-btn {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn.toggle {
+  background: #30363d;
+  color: white;
+}
+
+.action-btn.toggle:hover {
+  background: var(--primary-green);
+  color: #0d1117;
+}
+
+.action-btn.delete {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.action-btn.delete:hover {
+  background: #ef4444;
+  color: white;
+}
+
+/* Powiadomienia */
+.notification.success {
+  border-color: var(--primary-green);
+}
+
+.notification.error {
+  border-color: #ef4444;
+}
+
+.notification.error .icon {
+  background: #ef4444;
+}
+
+.notification .icon {
+  background: var(--primary-green);
+  color: #0d1117;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Pasek ładowania / błędu */
+.loading {
+  text-align: center;
+  color: var(--primary-green);
+  font-weight: 500;
+  margin-top: 3rem;
+}
+
+/* Nag��wki sekcji */
+.section-title {
+  font-size: 1.4rem;
+  color: #f0f6fc;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.completed-title {
+  color: #8b949e;
+  font-size: 1.1rem;
+}
+
+.completed-section {
+  margin-top: 4rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2rem;
+}
