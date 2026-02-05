@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import * as todoService from './services/todoService'
 import TodoForm from './components/TodoForm/TodoForm'
 import TodoList from './components/TodoList/TodoList'
@@ -14,24 +14,37 @@ function App() {
   const [notification, setNotification] = useState({ message: '', type: 'success' })
 
   const formRef = useRef(null)
-  useClickOutside(formRef, () => {
-    if (isFormVisible) setIsFormVisible(false)
-  })
+  const handleCloseForm = useCallback(() => {
+    setIsFormVisible(false)
+  }, [])
+  const handleClickOutside = useCallback(() => {
+    if (isFormVisible) handleCloseForm()
+  }, [isFormVisible, handleCloseForm])
+  useClickOutside(formRef, handleClickOutside)
 
-  const fetchTodos = async () => {
+  const showNotification = useCallback((message, type = 'success') => {
+    setNotification({ message, type })
+  }, [])
+
+  const clearNotification = useCallback(() => {
+    setNotification({ message: '', type: 'success' })
+  }, [])
+
+  const fetchTodos = useCallback(async () => {
     try {
       const data = await todoService.getTodos()
       setTodos(data)
     } catch (error) {
       console.error('Błąd podczas pobierania zadań:', error)
+      showNotification('Nie udało się pobrać zadań.', 'error')
     } finally {
       setLoading(false)
     }
-  }
+  }, [showNotification])
 
   useEffect(() => {
     fetchTodos()
-  }, [])
+  }, [fetchTodos])
 
   const handleAddTodo = async (todoData) => {
     try {
@@ -52,6 +65,7 @@ function App() {
       fetchTodos()
     } catch (error) {
       console.error('Błąd podczas usuwania:', error)
+      showNotification('Nie udało się usunąć zadania.', 'error')
     }
   }
 
@@ -72,11 +86,8 @@ function App() {
       fetchTodos()
     } catch (error) {
       console.error('Błąd podczas aktualizacji:', error)
+      showNotification('Nie udało się zaktualizować zadania.', 'error')
     }
-  }
-
-  const showNotification = (message, type = 'success') => {
-    setNotification({ message, type })
   }
 
   const activeTodos = todos.filter(t => !t.completed)
@@ -115,7 +126,7 @@ function App() {
       <Notification
         message={notification.message}
         type={notification.type}
-        onClose={() => setNotification({ message: '', type: 'success' })}
+        onClose={clearNotification}
       />
 
       {isFormVisible && (

@@ -6,11 +6,12 @@ const TodoForm = ({ onTodoAdded, onValidationError }) => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (!title || !description) {
-            return onValidationError('Uzupełnij wszystkie pola!');
+        const trimmedTitle = title?.trim();
+        if (!trimmedTitle) {
+            return onValidationError('Tytuł jest wymagany!');
         }
 
-        onTodoAdded({ title, description });
+        onTodoAdded({ title: trimmedTitle, description: description?.trim() || '' });
         setTitle('');
         setDescription('');
     };
@@ -24,7 +25,7 @@ const TodoForm = ({ onTodoAdded, onValidationError }) => {
                 onChange={(e) => setTitle(e.target.value)}
             />
             <textarea
-                placeholder="Opis zadania..."
+                placeholder="Opis zadania (opcjonalnie)"
                 rows="3"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}

@@ -1,20 +1,24 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useCallback } from 'react';
 
 const Notification = ({ message, type = 'success', onClose }) => {
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            onClose();
-        }, 3000); // Znika po 3 sekundach
-
-        return () => clearTimeout(timer);
+    const handleClose = useCallback(() => {
+        onClose?.();
     }, [onClose]);
+
+    useEffect(() => {
+        if (!message) return;
+        const timer = setTimeout(handleClose, 3500);
+        return () => clearTimeout(timer);
+    }, [message, handleClose]);
 
     if (!message) return null;
 
     return (
-        <div className={`notification ${type}`}>
-            <span className="icon">{type === 'success' ? '✓' : '!'}</span>
-            <span className="message">{message}</span>
+        <div className="notification-container">
+            <div className={`notification ${type}`} role="alert">
+                <span className="icon" aria-hidden>{type === 'success' ? '✓' : '!'}</span>
+                <span className="message">{message}</span>
+            </div>
         </div>
     );
 };
